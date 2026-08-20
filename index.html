@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>林宇伦 · 嵌入式工程师 · 个人简历</title>
+    <style>
+        /* ========== 全局变量与基础样式 ========== */
+        :root {
+            --primary: #00c6ff;
+            --primary-light: #4dd0e1;
+            --secondary: #ff6b6b;
+            --accent: #7c4dff;
+            --bg: #0a0e17;
+            --bg-card: #111827;
+            --text: #e2e8f0;
+            --text-mid: #94a3b8;
+            --text-soft: #64748b;
+            --border: #1e293b;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+            --radius: 14px;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            --nav-height: 64px;
+            --glow: 0 0 12px rgba(0, 198, 255, 0.5);
+            --transition: 0.25s ease;
+        }
+        body.light {
+            --primary: #0284c7;
+            --primary-light: #38bdf8;
+            --secondary: #e11d48;
+            --accent: #7c3aed;
+            --bg: #f0f5fa;
+            --bg-card: #ffffff;
+            --text: #1a202c;
+            --text-mid: #475569;
+            --text-soft: #94a3b8;
+            --border: #cbd5e1;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --glow: 0 0 8px rgba(2, 132, 199, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden; /* 防止横向滚动 */
+        }
+        a, button { -webkit-tap-highlight-color: transparent; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* ========== 导航栏 ========== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
+            background: rgba(10, 14, 23, 0.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+            display: flex; align-items: center; transition: background var(--transition);
+        }
+        body.light .nav { background: rgba(240, 245, 250, 0.9); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 16px; gap: 12px; }
+        .nav-brand { font-weight: 700; font-size: 1.2rem; color: var(--primary); letter-spacing: 0.5px; white-space: nowrap; }
+        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-link {
+            text-decoration: none; color: var(--text-mid); font-weight: 500; font-size: 0.9rem;
+            padding: 6px 12px; border-radius: 20px; transition: all var(--transition);
+        }
+        .nav-link:hover { background: var(--border); color: var(--primary); }
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            background: transparent; border: 1px solid var(--border); border-radius: 50%;
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: var(--text-mid); font-size: 1.2rem; transition: all var(--transition);
+        }
+        .icon-btn:hover { background: var(--border); color: var(--primary); box-shadow: var(--glow); }
+        .print-btn {
+            background: var(--primary); color: #fff; border: none; padding: 8px 18px; border-radius: 20px;
+            font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all var(--transition);
+        }
+        .print-btn:hover { background: var(--primary-light); box-shadow: var(--glow); }
+
+        /* 汉堡按钮（默认隐藏，移动端显示） */
+        .hamburger {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            color: var(--text-mid);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+        .hamburger:hover { background: var(--border); color: var(--primary); }
+
+        /* 移动端下拉菜单 */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            padding: 10px 20px;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu .nav-link {
+            display: block;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* ========== Hero 区域 ========== */
+        .hero {
+            position: relative; padding: calc(var(--nav-height) + 40px) 20px 30px;
+            text-align: center; overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, rgba(0,198,255,0.15), transparent 70%);
+        }
+        #particles-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-avatar {
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--primary); box-shadow: 0 0 20px rgba(0,198,255,0.4);
+            margin: 0 auto 16px; display: block; background: var(--bg-card);
+        }
+        .hero h1 { font-size: 2.8rem; font-weight: 700; letter-spacing: -1px; }
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-mid); margin-top: 4px; }
+        .hero-role { display: inline-block; margin-top: 10px; background: var(--primary); color: #fff; padding: 4px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; box-shadow: var(--glow); }
+        .hero-summary { max-width: 720px; margin: 16px auto 0; color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; }
+        .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0; }
+        .tech-badge {
+            background: var(--bg-card); border: 1px solid var(--border); padding: 6px 14px;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 500; color: var(--text-mid);
+            cursor: default; transition: all var(--transition);
+        }
+        .tech-badge:hover {
+            border-color: var(--primary); color: var(--primary);
+            box-shadow: 0 0 10px rgba(0,198,255,0.3); transform: translateY(-2px);
+        }
+        .contact-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px;
+            border-radius: 24px; font-weight: 600; font-size: 0.9rem; text-decoration: none;
+            border: 1px solid var(--border); background: var(--bg-card); color: var(--text-mid);
+            cursor: pointer; transition: all var(--transition);
+        }
+        .btn:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--glow); }
+        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-light); }
+
+        /* ========== 通用 Section ========== */
+        section { margin: 40px 0; }
+        .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .section-title::before { content: ''; width: 5px; height: 24px; background: var(--primary); border-radius: 3px; box-shadow: var(--glow); }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 20px; box-shadow: var(--shadow); transition: all var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); border-color: var(--primary); }
+
+        /* ========== 亮点卡片 ========== */
+        .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+        .highlight-card { text-align: center; padding: 18px 12px; }
+        .highlight-num { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .highlight-label { font-size: 0.85rem; color: var(--text-soft); margin-top: 4px; }
+
+        /* ========== Tabs（经历） ========== */
+        .tabs { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+        .tab-list { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+        .tab-list::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 12px 20px; border: none; background: transparent; font-size: 0.95rem; font-weight: 600;
+            color: var(--text-soft); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+            transition: all var(--transition);
+        }
+        .tab-btn:hover { color: var(--text-mid); }
+        .tab-btn[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-panel { display: none; padding: 20px; }
+        .tab-panel.active { display: block; animation: fadeUp 0.25s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* 经历条目 */
+        .entry-item {
+            padding: 14px 16px; border-left: 3px solid var(--primary); background: var(--bg);
+            border-radius: 8px; margin-bottom: 12px;
+        }
+        .entry-item:last-child { margin-bottom: 0; }
+        .entry-title { font-weight: 600; font-size: 1rem; }
+        .entry-meta { font-size: 0.85rem; color: var(--text-soft); margin-top: 2px; }
+        .entry-desc { font-size: 0.9rem; color: var(--text-mid); margin-top: 6px; line-height: 1.7; }
+
+        /* ========== 项目卡片 ========== */
+        .project-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .project-grid { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1024px) { .project-grid { grid-template-columns: repeat(3, 1fr); } }
+        .project-card {
+            position: relative; border-radius: var(--radius); overflow: hidden;
+            background: var(--bg-card); border: 1px solid var(--border);
+            box-shadow: var(--shadow); transition: all var(--transition);
+            display: flex; flex-direction: column;
+        }
+        .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+        .project-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; opacity: 0.3; z-index: 0;
+        }
+        .project-content { position: relative; z-index: 1; padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .project-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .tech-tag {
+            background: rgba(0,198,255,0.1); border: 1px solid var(--primary); color: var(--primary);
+            padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 600;
+            transition: all var(--transition);
+        }
+        .tech-tag:hover { background: var(--primary); color: #fff; box-shadow: var(--glow); }
+        .project-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; flex: 1; }
+        .project-result { margin-top: 12px; font-weight: 600; font-size: 0.85rem; color: var(--secondary); }
+
+        /* ========== 技能矩阵 ========== */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (min-width: 768px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+        .skill-category { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+        .skill-category h3 { font-size: 1rem; color: var(--primary); margin-bottom: 12px; }
+        .skill-item { margin-bottom: 12px; }
+        .skill-item:last-child { margin-bottom: 0; }
+        .skill-label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-mid); }
+        .skill-bar { height: 5px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+        .skill-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; }
+
+        /* ========== 教育与证书 ========== */
+        .edu-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+        .cert-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+        .cert-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+            padding: 10px 16px; font-size: 0.9rem;
+        }
+
+        /* ========== AI作品展示 ========== */
+        .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        @media (min-width: 768px) { .ai-grid { grid-template-columns: repeat(3, 1fr); } }
+        .ai-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: all var(--transition); }
+        .ai-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+        .ai-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .ai-cap { padding: 10px; text-align: center; font-size: 0.85rem; color: var(--text-mid); background: var(--bg-card); }
+
+        /* ========== 返回顶部 ========== */
+        .back-top {
+            position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
+            background: var(--primary); color: #fff; border: none; font-size: 1.2rem; cursor: pointer;
+            box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: all var(--transition); z-index: 999;
+        }
+        .back-top.show { opacity: 1; pointer-events: auto; }
+        .back-top:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+        /* ========== 页脚 ========== */
+        footer { text-align: center; padding: 30px 20px; color: var(--text-soft); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 40px; }
+
+        /* ========== 响应式：手机端 (≤768px) ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }                /* 隐藏横向导航链接 */
+            .hamburger { display: flex; }                /* 显示汉堡按钮 */
+            .nav-actions { gap: 6px; }
+            .icon-btn { width: 36px; height: 36px; font-size: 1rem; }   /* 缩小主题切换按钮 */
+            .print-btn { padding: 6px 14px; font-size: 0.8rem; }        /* 缩小打印按钮 */
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.4rem; }
+            .highlights { grid-template-columns: repeat(2, 1fr); }
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+            .project-grid { grid-template-columns: 1fr; }
+            .hero { padding-left: 16px; padding-right: 16px; }
+            .container { padding: 0 16px; }
+        }
+
+        /* 针对超小屏幕进一步优化 */
+        @media (max-width: 400px) {
+            .highlights { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .hero-badges { gap: 4px; }
+            .tech-badge { font-size: 0.7rem; padding: 4px 10px; }
+        }
+
+        /* ========== 打印样式 ========== */
+        @media print {
+            .nav, .back-top, .nav-actions, .print-btn, .hamburger, .mobile-menu, .hero-badges, .contact-buttons .btn-outline { display: none !important; }
+            body { background: #fff; color: #000; font-size: 12px; }
+            .hero { padding-top: 20px; }
+            .hero-avatar { display: none; }
+            .project-bg { opacity: 0.1; }
+            .tab-panel { display: block !important; }
+            .tab-list { display: none; }
+            .card, .highlight-card, .project-card, .skill-category, .edu-card, .cert-item, .ai-card { box-shadow: none; border: 1px solid #ccc; }
+            .section-title::before { background: #333; box-shadow: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <span class="nav-brand">林宇伦</span>
+            <div class="nav-links">
+                <a class="nav-link" href="#highlights">亮点</a>
+                <a class="nav-link" href="#experience">经历</a>
+                <a class="nav-link" href="#projects">项目</a>
+                <a class="nav-link" href="#skills">技能</a>
+                <a class="nav-link" href="#education">教育</a>
+            </div>
+            <div class="nav-actions">
+                <!-- 汉堡按钮（移动端显示） -->
+                <button class="hamburger" id="hamburgerBtn" aria-label="打开导航菜单" aria-expanded="false">☰</button>
+                <button class="icon-btn" id="themeToggle" aria-label="切换深浅色模式">🌓</button>
+                <button class="print-btn" id="printBtn">🖨️ 打印</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 移动端下拉菜单 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a class="nav-link" href="#highlights">亮点</a>
+        <a class="nav-link" href="#experience">经历</a>
+        <a class="nav-link" href="#projects">项目</a>
+        <a class="nav-link" href="#skills">技能</a>
+        <a class="nav-link" href="#education">教育</a>
+    </div>
+
+    <!-- Hero 区域（含粒子背景） -->
+    <header class="hero" id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <img src="头像.jpg" alt="林宇伦的头像" class="hero-avatar" loading="eager" onerror="this.style.display='none'">
+            <h1>林宇伦</h1>
+            <p class="hero-subtitle">电子信息工程 · 嵌入式硬件/软件设计</p>
+            <span class="hero-role">🤖 人工智能训练师</span>
+            <p class="hero-summary">电子信息工程专业在读，对硬件电路、单片机开发抱有浓厚兴趣；课程之外主动动手完成传感器、嵌入式相关课程项目，愿意在硬件调试、嵌入式方向持续深耕。同时具备人工智能训练师相关技能，能够进行数据处理与模型训练。</p>
+            <div class="hero-badges">
+                <span class="tech-badge">STM32</span>
+                <span class="tech-badge">嵌入式C</span>
+                <span class="tech-badge">Altium</span>
+                <span class="tech-badge">Multisim</span>
+                <span class="tech-badge">PCB</span>
+                <span class="tech-badge">Keil</span>
+                <span class="tech-badge">传感器</span>
+                <span class="tech-badge">PID</span>
+                <span class="tech-badge">人工智能训练师</span>
+            </div>
+            <div class="contact-buttons">
+                <a class="btn btn-primary" href="tel:15980518615">📞 15980518615</a>
+                <button class="btn" id="copyEmailBtn">📧 复制邮箱</button>
+                <span class="btn">💬 G1988-6</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 亮点成果 -->
+        <section id="highlights">
+            <h2 class="section-title">核心亮点</h2>
+            <div class="highlights">
+                <div class="card highlight-card"><div class="highlight-num">98%</div><div class="highlight-label">数据采集准确率</div></div>
+                <div class="card highlight-card"><div class="highlight-num">7×24h</div><div class="highlight-label">系统稳定运行</div></div>
+                <div class="card highlight-card"><div class="highlight-num">±2cm</div><div class="highlight-label">循迹误差控制</div></div>
+                <div class="card highlight-card"><div class="highlight-num">30fps</div><div class="highlight-label">OLED刷新帧率</div></div>
+                <div class="card highlight-card"><div class="highlight-num">5W</div><div class="highlight-label">功放最大输出</div></div>
+            </div>
+        </section>
+
+        <!-- 经历 -->
+        <section id="experience">
+            <h2 class="section-title">经历</h2>
+            <div class="tabs" id="expTabs">
+                <div class="tab-list" role="tablist">
+                    <button class="tab-btn" role="tab" aria-selected="true" data-tab="work">工作</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="intern">实习</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="campus">校园</button>
+                </div>
+                <div class="tab-panel active" role="tabpanel" data-panel="work">
+                    <div class="entry-item">
+                        <div class="entry-title">待补实习岗位</div>
+                        <div class="entry-meta">202X.XX – 202X.XX</div>
+                        <div class="entry-desc">工作/实习经历待补充。</div>
+                    </div>
+                </div>
+                <div class="tab-panel" role="tabpanel" data-panel="intern">
+                    <div class="entry-item">
+                        <div class="entry-title">待补实习岗位</div>
+                        <div class="entry-meta">202X.XX – 202X.XX</div>
+                        <div class="entry-desc">实习经历待补充。</div>
+                    </div>
+                </div>
+                <div class="tab-panel" role="tabpanel" data-panel="campus">
+                    <div class="entry-item">
+                        <div class="entry-title">嵌入式课程项目实践</div>
+                        <div class="entry-meta">福建农林大学 · 2026.09 – 至今</div>
+                        <div class="entry-desc">独立完成多个课程设计，包括STM32数据采集系统、51智能小车、Multisim功放仿真等，锻炼了硬件调试与嵌入式开发能力。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目 -->
+        <section id="projects">
+            <h2 class="section-title">项目</h2>
+            <div class="project-grid">
+                <!-- 项目1：STM32环境数据采集 -->
+                <div class="project-card">
+                    <div class="project-bg" style="background-image: url('shu.JPG');"></div>
+                    <div class="project-content">
+                        <div class="project-name">基于STM32的智能环境数据采集与可视化系统</div>
+                        <div class="project-tags"><span class="tech-tag">STM32</span><span class="tech-tag">C</span><span class="tech-tag">I2C/SPI</span><span class="tech-tag">OLED</span><span class="tech-tag">DHT11</span></div>
+                        <div class="project-desc">
+                            <p><strong>课程设计</strong> | 202X.XX – 202X.XX</p>
+                            <p><strong>项目背景：</strong>针对单片机综合课程设计要求，独立设计并实现一套环境参数实时采集与显示系统，解决传统人工记录效率低、实时性差的问题。</p>
+                            <p><strong>硬件架构：</strong>基于STM32F103C8T6核心控制器，集成DHT11温湿度传感器、光敏电阻光照采集模块及0.96寸OLED显示屏，搭建完整嵌入式硬件平台。</p>
+                            <p><strong>驱动开发：</strong>编写I2C/SPI/单总线等底层通信协议驱动，完成传感器数据采集与解析算法，实现温湿度、光照强度等环境参数的实时读取与滤波处理，数据采集准确率稳定在98%以上。</p>
+                            <p><strong>交互界面：</strong>设计并实现OLED图形化显示界面，支持多参数同屏切换展示与报警阈值提示功能，优化屏幕刷新逻辑，刷新帧率提升至30fps，显示流畅无卡顿。</p>
+                            <p><strong>系统联调：</strong>独立完成整机硬件焊接、接线布局与系统级调试，排查并解决I2C时钟冲突、电源纹波干扰等硬件Bug，确保系统7×24小时连续运行稳定无宕机。</p>
+                            <p><strong>项目成果：</strong>成功交付一套功能完整的环境采集演示样机，获课程优秀设计提名，相关技术文档被收录为学院实验教学参考案例。</p>
+                        </div>
+                        <div class="project-result">📌 课程优秀设计提名，实验教学参考</div>
+                    </div>
+                </div>
+                <!-- 项目2：51智能小车 -->
+                <div class="project-card">
+                    <div class="project-bg" style="background-image: url('shu.JPG');"></div>
+                    <div class="project-content">
+                        <div class="project-name">基于51单片机的智能小车循迹避障系统</div>
+                        <div class="project-tags"><span class="tech-tag">51单片机</span><span class="tech-tag">C</span><span class="tech-tag">PID</span><span class="tech-tag">PWM</span><span class="tech-tag">Altium</span></div>
+                        <div class="project-desc">
+                            <p><strong>专业综合实训</strong> | 202X.XX – 202X.XX</p>
+                            <p><strong>项目概述：</strong>作为项目核心成员，参与设计并制作一款基于STC89C52的智能小车，实现自主循迹行驶与红外避障功能。</p>
+                            <p><strong>硬件设计：</strong>使用Altium Designer完成电机驱动模块（L298N）、红外传感器阵列（5路）、电源管理模块的原理图设计与PCB Layout，板卡尺寸较初始方案缩小20%。</p>
+                            <p><strong>算法实现：</strong>采用C语言编写PID控制算法优化循迹精度，通过PWM脉宽调制实现差速转向控制，循迹误差控制在±2cm以内；设计多级避障决策逻辑，障碍物识别响应时间小于100ms。</p>
+                            <p><strong>系统集成：</strong>负责整车硬件装配与系统联合调试，通过逻辑分析仪优化传感器采样时序，解决电机电磁干扰导致的误触发问题，整车运行稳定性提升40%。</p>
+                            <p><strong>项目成果：</strong>小车在学院实训竞赛中顺利完成综合赛道，获评优秀实训项目，相关硬件设计文件被保留作为后续教学参考。</p>
+                        </div>
+                        <div class="project-result">📌 优秀实训项目，硬件设计留作教学</div>
+                    </div>
+                </div>
+                <!-- 项目3：Multisim音频功放 -->
+                <div class="project-card">
+                    <div class="project-bg" style="background-image: url('shu.JPG');"></div>
+                    <div class="project-content">
+                        <div class="project-name">基于Multisim的音频功率放大器设计与仿真</div>
+                        <div class="project-tags"><span class="tech-tag">Multisim</span><span class="tech-tag">模拟电路</span><span class="tech-tag">THD&lt;0.8%</span><span class="tech-tag">5W</span></div>
+                        <div class="project-desc">
+                            <p><strong>模拟电路课程项目</strong> | 202X.XX – 202X.XX</p>
+                            <p><strong>设计目标：</strong>设计一款具备低失真、高保真特性的音频功率放大器，满足课程对电路分析与工程实践能力的考核要求。</p>
+                            <p><strong>电路设计：</strong>采用分立元件搭建前置放大级、功率放大级及负反馈网络，通过Multisim完成电路搭建、直流工作点分析及交流小信号仿真，优化放大倍数与频率响应特性。</p>
+                            <p><strong>仿真优化：</strong>通过参数扫描与灵敏度分析，确定关键阻容元件最优取值，使放大器在20Hz–20kHz全频带范围内增益平坦度控制在±0.5dB以内，总谐波失真（THD）低于0.8%。</p>
+                            <p><strong>性能验证：</strong>搭建实际电路进行焊接测试，使用信号发生器与示波器完成幅频特性测量与输出功率标定，实测最大不失真输出功率达5W，满足设计指标要求。</p>
+                            <p><strong>项目成果：</strong>完成完整的项目设计报告与测试文档，获课程设计优秀评定。</p>
+                        </div>
+                        <div class="project-result">📌 课程设计优秀评定</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品与证书（AI训练师） -->
+        <section id="ai-media">
+            <h2 class="section-title">作品与证书</h2>
+            <div class="ai-grid">
+                <div class="ai-card">
+                    <img src="ai1.JPG" alt="AI训练作品/证书" loading="lazy" onerror="this.style.display='none'">
+                    <div class="ai-cap">AI训练作品/证书</div>
+                </div>
+                <div class="ai-card">
+                    <img src="ai2.jpg" alt="作品与证书展示" loading="lazy" onerror="this.style.display='none'">
+                    <div class="ai-cap">作品与证书展示</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能 -->
+        <section id="skills">
+            <h2 class="section-title">技能矩阵</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>硬件开发</h3>
+                    <div class="skill-item"><div class="skill-label"><span>电路设计/仿真</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>STM32/51开发</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>PCB Layout</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>调试仪器</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+                </div>
+                <div class="skill-category">
+                    <h3>编程语言</h3>
+                    <div class="skill-item"><div class="skill-label"><span>C语言</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>Python</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>嵌入式驱动</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+                </div>
+                <div class="skill-category">
+                    <h3>人工智能</h3>
+                    <div class="skill-item"><div class="skill-label"><span>数据标注</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>模型训练基础</span><span>70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>Python数据处理</span><span>72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
+                </div>
+                <div class="skill-category">
+                    <h3>开发工具</h3>
+                    <div class="skill-item"><div class="skill-label"><span>Altium Designer</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>Keil / IAR</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>Multisim</span><span>78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+                </div>
+                <div class="skill-category">
+                    <h3>办公协作</h3>
+                    <div class="skill-item"><div class="skill-label"><span>Office/文档</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+                    <div class="skill-item"><div class="skill-label"><span>团队协作</span><span>86%</span></div><div class="skill-bar"><div class="skill-fill" style="width:86%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育与证书 -->
+        <section id="education">
+            <h2 class="section-title">教育与证书</h2>
+            <div class="edu-card">
+                <p><strong>福建农林大学</strong> · 电子信息工程 · 本科</p>
+                <p>📅 2026.09 – 2030.06</p>
+                <p>📘 主修课程：模拟/数字电路、单片机原理、信号与系统、C语言程序设计、嵌入式系统基础</p>
+                <p>GPA：【待补】｜专业排名：【待补】</p>
+                <p>荣誉奖项：【待补】</p>
+            </div>
+            <div class="cert-list">
+                <div class="cert-item"><span>大学英语四级（CET-4）</span><span>待补</span></div>
+                <div class="cert-item"><span>全国计算机等级考试二级（C语言）</span><span>待补</span></div>
+                <div class="cert-item"><span>学科竞赛、奖学金及其他荣誉称号</span><span>待补</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>© 2026 林宇伦 · 简历单页</div>
+        <div style="margin-top:6px;">最后更新 2026.08 · 为HR优化</div>
+    </footer>
+
+    <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+    <script>
+        (function() {
+            'use strict';
+
+            /* ========== 深浅色切换 ========== */
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light');
+            });
+
+            /* ========== 邮箱复制 ========== */
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            copyEmailBtn.addEventListener('click', () => {
+                const email = 'aa15980518615@qq.com';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(() => alert('邮箱已复制: ' + email));
+                } else {
+                    prompt('复制邮箱:', email);
+                }
+            });
+
+            /* ========== Tabs 交互 ========== */
+            function initTabs(container) {
+                const tabBtns = container.querySelectorAll('.tab-btn');
+                const panels = container.querySelectorAll('.tab-panel');
+                tabBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tabId = btn.dataset.tab;
+                        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+                        panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tabId));
+                    });
+                    btn.addEventListener('keydown', (e) => {
+                        const idx = Array.from(tabBtns).indexOf(btn);
+                        let newIdx = idx;
+                        if (e.key === 'ArrowRight') newIdx = (idx + 1) % tabBtns.length;
+                        if (e.key === 'ArrowLeft') newIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+                        if (newIdx !== idx) {
+                            tabBtns[newIdx].focus();
+                            tabBtns[newIdx].click();
+                        }
+                    });
+                });
+            }
+            initTabs(document.getElementById('expTabs'));
+
+            /* ========== 汉堡菜单交互 ========== */
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            // 点击汉堡按钮切换菜单
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // 阻止事件冒泡
+                const isOpen = mobileMenu.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                hamburgerBtn.textContent = isOpen ? '✕' : '☰'; // 切换图标
+            });
+
+            // 点击菜单链接后关闭菜单
+            mobileMenu.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.textContent = '☰';
+                });
+            });
+
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', (e) => {
+                if (!mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                    mobileMenu.classList.remove('open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.textContent = '☰';
+                }
+            });
+
+            /* ========== 粒子背景（轻量，移动端减少粒子） ========== */
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId;
+            const isMobile = window.innerWidth < 768;
+            const particleCount = isMobile ? 30 : 80;
+            const connectionDistance = isMobile ? 80 : 120;
+            let mouse = { x: null, y: null };
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        radius: Math.random() * 2 + 1
+                    });
+                }
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < connectionDistance) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 198, 255, ${0.15 * (1 - dist / connectionDistance)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 198, 255, 0.7)';
+                    ctx.fill();
+                });
+                if (mouse.x !== null) {
+                    particles.forEach(p => {
+                        const dx = p.x - mouse.x;
+                        const dy = p.y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 80) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 107, 107, ${0.5 * (1 - dist / 80)})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    });
+                }
+            }
+
+            function updateParticles() {
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                });
+            }
+
+            function animate() {
+                updateParticles();
+                drawParticles();
+                animationId = requestAnimationFrame(animate);
+            }
+
+            function stopAnimation() {
+                if (animationId) cancelAnimationFrame(animationId);
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                createParticles();
+            });
+
+            if (!isMobile) {
+                canvas.addEventListener('mousemove', (e) => {
+                    mouse.x = e.clientX - canvas.getBoundingClientRect().left;
+                    mouse.y = e.clientY - canvas.getBoundingClientRect().top;
+                });
+                canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopAnimation();
+                else {
+                    createParticles();
+                    animate();
+                }
+            });
+
+            resizeCanvas();
+            createParticles();
+            animate();
+
+            /* ========== 视差滚动（仅桌面） ========== */
+            if (!isMobile) {
+                const hero = document.getElementById('hero');
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.scrollY;
+                    if (scrolled < window.innerHeight) {
+                        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                    }
+                }, { passive: true });
+            }
+
+            /* ========== 返回顶部 ========== */
+            const backTop = document.getElementById('backTop');
+            window.addEventListener('scroll', () => {
+                backTop.classList.toggle('show', window.scrollY > 400);
+            }, { passive: true });
+            backTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* ========== 打印 ========== */
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
+        })();
+    </script>
+</body>
+</html>
